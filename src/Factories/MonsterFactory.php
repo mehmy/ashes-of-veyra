@@ -34,6 +34,22 @@ class MonsterFactory
                 defense: 15,
                 expReward: 50,
             ),
+            'corrupted_knight' => new Monster(
+                name: "Corrupted Knight",
+                health: 130,
+                maxHealth: 130,
+                attackPower: 30,
+                defense: 30,
+                expReward: 150,
+            ),
+            'balthazar' => new Monster(
+                name: "Balthazar, the Fallen Angel",
+                health: 200,
+                maxHealth: 200,
+                attackPower: 50,
+                defense: 40,
+                expReward: 500
+            ),
             default => throw new \InvalidArgumentException("Unknown type \"{$type}\""),
         };
     }
