@@ -1,8 +1,8 @@
 <?php
 
-namespace Myc\AshesOfVeyra\Factories;
+namespace App\Factories;
 
-use Myc\AshesOfVeyra\Entities\Monster;
+use App\Entities\Monster;
 
 class MonsterFactory
 {

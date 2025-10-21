@@ -1,6 +1,6 @@
 <?php
 
-namespace Myc\AshesOfVeyra\Entities;
+namespace App\Entities;
 
 class Monster
 {
@@ -36,7 +36,7 @@ class Monster
     public function takeDamage(int $damage): int {
 
         // used max function to prevent returning negative numbers so either 0 OR $damage - $this->defense
-        $actualDamage = max(0, $this->health - $damage);
+        $actualDamage = max(0, $damage - $this->defense);
         $this->health = max(0, $this->health - $actualDamage);
 
         return $actualDamage;

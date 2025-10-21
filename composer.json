@@ -8,7 +8,7 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Myc\\AshesOfVeyra\\": "src/"
+            "App\\": "src/"
         }
     },
     "authors": [
