@@ -1,0 +1,21 @@
+{
+    "name": "myc/ashes-of-veyra",
+    "description": "Verken de ondergrondse ruïnes van Veyra om de Zielen van de Wachters te vinden — vier wezens die ooit de vlam beschermden, maar nu door corruptie zijn verteerd. Door hen te verslaan en hun ziel te zuiveren, kun je de Eerste Vlam opnieuw ontsteken.",
+    "type": "project",
+    "require-dev": {
+        "phpunit/phpunit": "^12.4"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Myc\\AshesOfVeyra\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Mehmet Yalvac",
+            "email": "m.yalvac98@gmail.com"
+        }
+    ],
+    "require": {}
+}
