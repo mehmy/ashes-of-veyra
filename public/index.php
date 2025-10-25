@@ -7,22 +7,36 @@ use App\Services\GameEngine;
 // Start game
 $game = new GameEngine();
 
-// Display intro messages
-foreach ($game->getMessages() as $message) {
-    echo $message . "\n";
-}
-$game->clearMessages();
+// Display intro
+$game->clearScreen();
+$game->displayHeader();
+
+echo "\n" . "Eeuwen geleden doofde de Eerste Vlam van Veyra...\n";
+echo "Nu ontwaakt je in de duisternis, met één doel:\n";
+echo "Vind Balthazar en herstel de vlam.\n";
+
+echo "\n" . "Druk op ENTER om te beginnen...";
+fgets(STDIN);
 
 // Main game loop
 while (!$game->isGameOver()) {
+    $game->clearScreen();
+    $game->displayHeader();
     $game->displayRoom();
     $game->displayStatus();
+
+    // Display any messages from previous action
+    if (count($game->getMessages()) > 0) {
+        echo "\n";
+        foreach ($game->getMessages() as $message) {
+            echo $message . "\n";
+        }
+        $game->clearMessages();
+    }
 
     echo "\n💬 Wat wil je doen? (type 'help' voor opties): ";
     $input = trim(fgets(STDIN));
     $input = strtolower($input);
-
-    $game->clearMessages();
 
     // Process command
     switch ($input) {
@@ -45,23 +59,15 @@ while (!$game->isGameOver()) {
 
         case 'status':
         case 's':
-            // Status already shown
-            break;
-
         case 'look':
-            // Room already shown
+            // Just refresh the display
             break;
 
         case 'help':
         case 'h':
-            echo "\n📋 Beschikbare commando's:\n";
-            echo "  north/south/east/west - Beweeg in een richting\n";
-            echo "  attack (a)            - Val monster aan\n";
-            echo "  loot (l)              - Pak schat\n";
-            echo "  status (s)            - Bekijk stats\n";
-            echo "  look                  - Bekijk kamer opnieuw\n";
-            echo "  help (h)              - Toon dit menu\n";
-            echo "  quit (q)              - Stop spel\n";
+            $game->displayHelp();
+            echo "\nDruk op ENTER om verder te gaan...";
+            fgets(STDIN);
             break;
 
         case 'quit':
@@ -70,23 +76,12 @@ while (!$game->isGameOver()) {
             exit;
 
         default:
-            $game->getMessages()[] = "Onbekend commando. Type 'help' voor opties.";
+            echo "\n❌ Onbekend commando. Type 'help' voor opties.\n";
+            echo "Druk op ENTER om verder te gaan...";
+            fgets(STDIN);
             break;
-    }
-
-    // Display messages
-    if (count($game->getMessages()) > 0) {
-        echo "\n";
-        foreach ($game->getMessages() as $message) {
-            echo $message . "\n";
-        }
     }
 }
 
 // Game over screen
-echo "\n";
-if ($game->hasWon()) {
-    echo "🎉 Gefeliciteerd! Je hebt het spel uitgespeeld!\n";
-} else {
-    echo "💀 Helaas, je bent verslagen...\n";
-}
+$game->displayGameOver();

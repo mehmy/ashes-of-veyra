@@ -24,7 +24,7 @@ class Player
         while ($this->acquiredExp >= $this->nextLevelExpReq) {
             $this->level++;
             $this->acquiredExp = $this->acquiredExp - $this->nextLevelExpReq;
-            $this->nextLevelExpReq = 100 * $this->level;
+            $this->nextLevelExpReq = $this->nextLevelExpReq * 1.5;
             $this->maxHealth += 10;
             $this->attack += 2;
             $this->defense += 2;

@@ -6,51 +6,60 @@ use App\Entities\Monster;
 
 class MonsterFactory
 {
-    // Factory Pattern to easily create new monsters in game
     public function create(string $type): Monster
     {
-        return match ($type) {
-            "goblin" => new Monster(
-                name: "Goblin",
-                health: 30,
-                maxHealth: 30,
-                attack: 5,
+        return match($type) {
+            // Early game - Levels 1-2
+            'goblin' => new Monster(
+                name: 'Goblin Scavenger',
+                health: 35,
+                maxHealth: 35,
+                attack: 8,
                 defense: 2,
-                expReward: 10,
+                expReward: 30
             ),
+
+            // Midgame - Level 2-3
             'orc' => new Monster(
-                name: "Orc",
-                health: 60,
-                maxHealth: 60,
-                attack: 12,
-                defense: 5,
-                expReward: 25,
+                name: 'Orc Berserker',
+                health: 70,
+                maxHealth: 70,
+                attack: 15,
+                defense: 6,
+                expReward: 50
             ),
-            'troll' => new Monster(
-                name: "Troll",
-                health: 100,
-                maxHealth: 100,
-                attack: 20,
-                defense: 15,
-                expReward: 50,
-            ),
+
+            // Mini-boss - Level 3
             'corrupted_knight' => new Monster(
-                name: "Corrupted Knight",
-                health: 130,
-                maxHealth: 130,
-                attack: 30,
-                defense: 30,
-                expReward: 150,
+                name: 'Corrupted Knight',
+                health: 90,
+                maxHealth: 90,
+                attack: 18,
+                defense: 7,
+                expReward: 80
             ),
+
+            // Final boss - Level 4+
             'balthazar' => new Monster(
-                name: "Balthazar, the Fallen Angel",
-                health: 200,
-                maxHealth: 200,
-                attack: 50,
-                defense: 40,
-                expReward: 500
+                name: 'Balthazar, de Gevallen Engel',
+                health: 140,
+                maxHealth: 140,
+                attack: 20,
+                defense: 10,
+                expReward: 150
             ),
-            default => throw new \InvalidArgumentException("Unknown type \"{$type}\""),
+
+            // Optional: Extra enemy type voor variatie
+            'shadow_fiend' => new Monster(
+                name: 'Shadow Fiend',
+                health: 50,
+                maxHealth: 50,
+                attack: 12,
+                defense: 3,
+                expReward: 40
+            ),
+
+            default => throw new \InvalidArgumentException("Unknown monster type: {$type}")
         };
     }
 }
