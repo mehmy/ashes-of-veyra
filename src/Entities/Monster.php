@@ -8,7 +8,7 @@ class Monster
         private string $name,
         private int $health,
         private int $maxHealth,
-        private int $attackPower,
+        private int $attack,
         private int $defense,
         private int $expReward
     ) {}
@@ -42,9 +42,9 @@ class Monster
         return $actualDamage;
     }
 
-    public function getAttackPower(): int
+    public function getAttack(): int
     {
-        return $this->attackPower;
+        return $this->attack;
     }
 
     public function getDefense(): int

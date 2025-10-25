@@ -92,4 +92,22 @@ class Player
     {
         return $this->nextLevelExpReq;
     }
+
+    public function isAlive(): bool
+    {
+        return $this->health > 0;
+    }
+
+    public function addExperience(int $exp): void
+    {
+        $this->acquiredExp += $exp;
+    }
+
+    public function heal(int $amount): int
+    {
+        $oldHealth = $this->health;
+        $this->health = min($this->maxHealth, $this->health + $amount);
+        return $this->health - $oldHealth; // Actual heal amount
+    }
+
 }
