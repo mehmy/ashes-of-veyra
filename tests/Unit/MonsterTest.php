@@ -48,5 +48,33 @@ class MonsterTest extends TestCase
         $this->assertEquals(50, $this->monster->getHealth()); // No damage taken
     }
 
+    public function test_monster_health_cannot_go_negative(): void
+    {
+        $massiveDamage = 1000;
+        $this->monster->takeDamage($massiveDamage);
 
+        $this->assertEquals(0, $this->monster->getHealth());
+        $this->assertFalse($this->monster->isAlive());
+    }
+
+    public function test_monster_is_alive_when_health_above_zero(): void
+    {
+        $this->assertTrue($this->monster->isAlive());
+
+        $this->monster->takeDamage(30); // Take some damage
+        $this->assertTrue($this->monster->isAlive()); // Still alive
+
+        $this->monster->takeDamage(100); // Kill it
+        $this->assertFalse($this->monster->isAlive()); // Now dead
+    }
+
+    public function test_monster_returns_correct_attack_power(): void
+    {
+        $this->assertEquals(10, $this->monster->getAttack());
+    }
+
+    public function test_monster_returns_correct_experience_reward(): void
+    {
+        $this->assertEquals(25, $this->monster->getExpReward());
+    }
 }
